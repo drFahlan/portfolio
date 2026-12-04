@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Dwi Rezky Fahlan</title>
+<meta name="description" content="Research in machine learning for health.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%232f6f9e'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="rail">
+    <div class="rail-mark">Dwi Rezky Fahlan</div>
+    <ul class="rail-pages">
+      <li><a href="../">Home</a></li>
+      <li><a href="../research/" aria-current="page">Research</a></li>
+      <li><a href="../projects/">Projects</a></li>
+    </ul>
+    <ul class="rail-nav" id="railNav">
+      <li><a href="#cell-detection"><span>01</span>Cell detection</a></li>
+    </ul>
+    <button class="rail-menu-btn" id="menuBtn" aria-expanded="false">MENU ▾</button>
+    <ul class="rail-drop" id="railDrop">
+      <li><a href="#cell-detection">01 · Cell detection</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero" id="hero">
+      <h1>Research</h1>
+      <p class="hero-thesis">Each study opens with its question and answer. Open it to follow the reasoning from gap to conclusion.</p>
+    </section>
+
+    <section id="work">
+      <article class="entry" id="cell-detection">
+        <div class="entry-head">
+          <div class="entry-title">
+            <span class="idx">01</span>
+            <h3>Tissue-Guided <em>Cell Detection</em></h3>
+            <span class="sub">OCELOT dataset</span>
+          </div>
+          <div class="entry-meta">
+            <span class="tag">2025</span>
+            <span class="tag">Team of 3 · first author</span>
+            <span class="tag status">Published</span>
+            <span class="tag">IUPESM 2025</span>
+          </div>
+        </div>
+
+        <dl class="brief">
+          <div><dt>Question</dt><dd>Does tissue context from a wider field of view improve tumor cell detection, by how much, and when does it stop helping?</dd></div>
+          <div><dt>Answer</dt><dd>Yes. Test mF1 rose from 0.5724 to 0.6929 with the tissue map as an input channel. It did not help when cell classes were mixed or the map was wrong.</dd></div>
+          <div><dt>Evidence</dt><dd>One public dataset, 126 test images. Both integrations beat the baseline on validation and test. The absolute score stays below prior work.</dd></div>
+        </dl>
+
+        <details class="study">
+          <summary>Read the study</summary>
+
+          <div class="step">
+            <h4><span>1</span>Background and gap</h4>
+            <p>Pathologists zoom in to read cell shape and zoom out to read the surrounding tissue. Most machine-learning cell detectors see only the close-up view. The OCELOT dataset [1] pairs each close-up with a wider view and annotates both.</p>
+            <p>Earlier work fed tissue information into the detector, through the decoder [2] or the input [3], and tissue-aware detection has been reported with soft instance segmentation [4]. These works mainly report how accurate the final model is. What adding the wide view contributes, and where it fails, was underexplored.</p>
+            <ol class="refs">
+              <li>Ryu et al. OCELOT: overlapped cell on tissue dataset for histopathology. CVPR, 2023.</li>
+              <li>Li et al. Enhancing cell detection in histopathology images: a ViT-based U-Net approach. MICCAI, 2023.</li>
+              <li>OCELOT cell detection leveraging tissue segmentation. La Trobe University technical report, 2023.</li>
+              <li>Schoenpflug and Koelzer. SoftCTM: cell detection by soft instance segmentation and consideration of cell-tissue interaction. MICCAI, 2023.</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h4><span>2</span>Aim</h4>
+            <p>To build cell detectors that use both fields of view, and to measure the effect of the wider view: its size, the best point to add it, and the cases where it gives nothing.</p>
+          </div>
+
+          <div class="step">
+            <h4><span>3</span>Data and evaluation design</h4>
+            <p>OCELOT holds paired views from 306 TCGA slides across 6 organs: close-up at about 0.19 µm per pixel, wide view at about 0.77. Validation has 137 samples and test has 126.</p>
+            <div class="anam">
+              <div class="anam-head"><span>EXPLORATION — TUMOR CELLS CLUSTER INSIDE CANCER TISSUE</span></div>
+              <img class="anam-photo small" src="../img/eda_spatial_arrangement.png" alt="Tumor and non-tumor cells marked on tissue; each class tends to cluster by location.">
+              <div class="anam-foot">Shape, size and texture all play some role, but location was the main one. This is why the study tests tissue context rather than a larger cell model.</div>
+            </div>
+            <ul>
+              <li><b>Baseline:</b> the same detector without the tissue map, so any difference comes from the map.</li>
+              <li><b>Primary metric:</b> mF1, the mean F1 of tumor and non-tumor cells. A detection counts if it lies within 15 pixels of an annotated cell.</li>
+              <li><b>Checks:</b> precision and recall per class, validation against test, mF1 per organ.</li>
+              <li><b>Qualitative:</b> baseline against best model, to find error patterns.</li>
+              <li><b>Tissue model:</b> scored separately, so a poor map can be told apart from poor use of a good map.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4><span>4</span>Method</h4>
+            <p>A U-Net++ with an SE-ResNet50 encoder turns the wide view into a tumor probability map. An Attention U-Net with a ResNet34 encoder segments cells in the close-up, then local maxima and cross-channel filtering give cell positions and classes. The detector is deliberately light, so differences come from the integration.</p>
+            <p>The map is added at one of two points: as a fourth input channel, so the model learns from it, or after detection, to correct confidence without retraining.</p>
+            <div class="fig-grid">
+                  <figure class="figure">
+                    <img src="../img/tissue_pipeline.png" alt="Tissue segmentation pipeline: large FoV cropped and pre-processed, then a tissue segmentation model produces a tumor region probability map, cropped back to the small FoV region.">
+                    <figcaption>FIG. 1 — tissue segmentation</figcaption>
+                    <p class="fig-desc">Stage 1: a U-Net++ with an SE-ResNet50 encoder turns the wide view into a tumor probability map, chosen to handle the ambiguous cancer boundaries seen in EDA.</p>
+                  </figure>
+                  <figure class="figure">
+                    <img src="../img/pipeline.png" alt="Cell detection pipeline: small FoV through pre-processing into the cell segmentation model, producing a cell probability map; post-processing detects local maxima, scores confidence and filters across channels to produce cell detection results.">
+                    <figcaption>FIG. 2 — cell detection</figcaption>
+                    <p class="fig-desc">Stage 2: a lightweight Attention U-Net (ResNet34) detects tumor and background cells on the close-up view, since cells are already visually distinguishable at that scale.</p>
+                  </figure>
+                  <figure class="figure">
+                    <img src="../img/integration_preprocessing.png" alt="Pre-processing integration: the tumor region probability map is concatenated with the small FoV before the cell segmentation model.">
+                    <figcaption>FIG. 3 — pre-processing integration</figcaption>
+                    <p class="fig-desc">The tumor map is concatenated to the small FoV as a 4th input channel, so the detector learns to use tissue context end-to-end. Best overall mF1.</p>
+                  </figure>
+                  <figure class="figure">
+                    <img src="../img/integration_postprocessing.png" alt="Post-processing integration: confidence scores from the cell probability map and the tumor region probability map are averaged to refine detections.">
+                    <figcaption>FIG. 4 — post-processing integration</figcaption>
+                    <p class="fig-desc">After detection, confidence from the tumor map is averaged with the model's own score to refine predictions, no retraining required. Best tumor recall.</p>
+                  </figure>
+                </div>
+          </div>
+
+          <div class="step">
+            <h4><span>5</span>Results and analysis</h4>
+            <p>The tissue model scored mF1 0.9092 on the test set at full wide view (SoftCTM: 0.8951), and 0.8963 on the close-up region the detector receives.</p>
+            <div class="bars wide" role="img" aria-label="Test-set mF1: no integration 0.5724, post-processing 0.6210, pre-processing 0.6929">
+                  <div class="bars-head"><span style="margin-right:auto">Test-set mF1</span><span class="key"><i class="k0"></i>Baseline</span><span class="key"><i class="k1"></i>With tissue map</span></div>
+                  <div class="bar-row"><span class="bl">No integration</span><div class="bt"><div class="b0" style="width:57.24%"></div></div><span class="bv">0.5724</span></div>
+                  <div class="bar-row"><span class="bl">Post-processing</span><div class="bt"><div class="b1" style="width:62.10%"></div></div><span class="bv">0.6210</span></div>
+                  <div class="bar-row"><span class="bl">Pre-processing</span><div class="bt"><div class="b1" style="width:69.29%"></div></div><span class="bv">0.6929</span></div>
+                </div>
+            <div class="choice-wrap">
+              <table class="choice">
+                <thead><tr><th>Integration</th><th>Val mF1</th><th>Test mF1</th><th>Test tumor recall</th></tr></thead>
+                <tbody>
+                  <tr><td>None (baseline)</td><td>0.6060</td><td>0.5724</td><td>0.7191</td></tr>
+                  <tr><td>Input channel</td><td>0.6881</td><td>0.6929</td><td>0.7156</td></tr>
+                  <tr><td>Post-processing</td><td>0.6514</td><td>0.6210</td><td>0.7375</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:14px">The input channel gave the best mF1 on every one of the 6 organs. It did not raise test tumor recall, which only post-processing did.</p>
+            <div class="qual">
+                  <div class="errs-label">Qualitative comparison — small FoV, ground truth, baseline, proposed</div>
+                  <figure class="figure qual-fig">
+                    <img src="../img/qual_1.png" alt="Success case: cells the baseline model detected as non-tumor are correctly reclassified as tumor by the proposed model, matching the cell ground truth.">
+                    <p class="fig-desc"><b>Succeeds</b> — the tissue map is accurate, and cells the baseline misread as non-tumor are correctly reclassified as tumor.</p>
+                  </figure>
+                  <figure class="figure qual-fig">
+                    <img src="../img/qual_2.png" alt="Limitation case: the tissue map is accurate, but non-tumor cells scattered inside a tumor cell cluster are still missed by both models.">
+                    <p class="fig-desc"><b>Accurate map, no gain</b> — non-tumor cells sit inside a dense tumor cluster; even a correct tissue map can't separate them.</p>
+                  </figure>
+                  <figure class="figure qual-fig">
+                    <img src="../img/qual_3.png" alt="Limitation case: the tissue map itself is inaccurate, giving the cell detector no useful signal, so the proposed model does not improve on the baseline.">
+                    <p class="fig-desc"><b>Wrong map, no gain</b> — the tissue map is inaccurate here, so it gives the cell detector no useful signal to correct.</p>
+                  </figure>
+                </div>
+          </div>
+
+          <div class="step">
+            <h4><span>6</span>Conclusion, limits and next question</h4>
+            <p><b>Conclusion.</b> Tissue context improves tumor cell detection on OCELOT, most when the model learns from it as an input.</p>
+            <p><b>Limits.</b> One dataset. The gain of +0.1205 is over our own baseline, which starts lower than prior baselines; final mF1 0.6929 stays below 0.7056 and 0.7123 reported elsewhere. The map does not help where both classes are mixed, or where the map is wrong.</p>
+            <p><b>Next question.</b> Which cell-level error patterns remain, and does a better tissue map or a different integration point, such as the attention gates, remove them? Stain normalization and the class imbalance in head-and-neck and stomach samples are also open.</p>
+          </div>
+        </details>
+
+        <div class="stack-row">
+          <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">U-Net++ / SE-ResNet50</span><span class="chip">Attention U-Net / ResNet34</span><span class="chip">Weights &amp; Biases</span><span class="chip">Google Colab</span>
+        </div>
+        <div class="privacy-note">Fahlan, Koesoema, Gambetta · IUPESM 2025</div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>Dwi Rezky Fahlan</span>
+      <span>Research · 2026</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+  (function(){
+    try{
+      var btn = document.getElementById('menuBtn');
+      var drop = document.getElementById('railDrop');
+      btn.addEventListener('click', function(){
+        var open = drop.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      drop.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){ drop.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
+      });
+    }catch(e){}
+    try{
+      var links = document.querySelectorAll('.rail-nav a');
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id); });
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      links.forEach(function(l){ var s = document.querySelector(l.getAttribute('href')); if(s) io.observe(s); });
+    }catch(e){}
+  })();
+</script>
+</body>
+</html>

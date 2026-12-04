@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Dwi Rezky Fahlan</title>
+<meta name="description" content="Four health-focused machine learning and data projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%232f6f9e'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="rail">
+    <div class="rail-mark">Dwi Rezky Fahlan</div>
+    <ul class="rail-pages">
+      <li><a href="../">Home</a></li>
+      <li><a href="../research/">Research</a></li>
+      <li><a href="../projects/" aria-current="page">Projects</a></li>
+    </ul>
+    <ul class="rail-nav" id="railNav">
+      <li><a href="#anamnesis"><span>01</span>Anamnesis</a></li>
+      <li><a href="#virtual-screening"><span>02</span>Screening</a></li>
+      <li><a href="#optic-disc-cup"><span>03</span>Disc &amp; cup</a></li>
+      <li><a href="#doc-extractor"><span>04</span>Doc-Extractor</a></li>
+    </ul>
+    <button class="rail-menu-btn" id="menuBtn" aria-expanded="false">MENU ▾</button>
+    <ul class="rail-drop" id="railDrop">
+      <li><a href="#anamnesis">01 · Anamnesis</a></li>
+      <li><a href="#virtual-screening">02 · Screening</a></li>
+      <li><a href="#optic-disc-cup">03 · Disc &amp; cup</a></li>
+      <li><a href="#doc-extractor">04 · Doc-Extractor</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero" id="hero">
+      <h1>Projects</h1>
+      <p class="hero-thesis">Four projects. Company work is described at a higher level.</p>
+    </section>
+
+    <section id="work">
+      <article class="entry" id="anamnesis">
+        <div class="entry-head">
+          <div class="entry-title">
+            <span class="idx">01</span>
+            <h3>Anamnesis <em>Interpreter</em></h3>
+            <span class="sub">Conversation to form</span>
+          </div>
+          <div class="entry-meta">
+            <span class="tag">2026</span>
+            <span class="tag">PT Riset AI</span>
+            <span class="tag status">Prototype</span>
+            <span class="tag">Not clinically validated</span>
+          </div>
+        </div>
+
+        <p class="anam-def"><b>Anamnesis</b> is the patient history taken by talking with the patient. This tool turns a doctor-patient conversation into a filled screening form.</p>
+
+        <dl class="brief">
+          <div><dt>Aim</dt><dd>To reduce manual form filling during patient interviews.</dd></div>
+          <div><dt>My role</dt><dd>Built the interpretation system.</dd></div>
+          <div><dt>Approach</dt><dd>Speech recognition transcribes the conversation, an LLM finds the answers, and a person reviews them.</dd></div>
+          <div><dt>Outcome</dt><dd>Doubled recall on a test recording and cut median lag by about 85%.</dd></div>
+          <div><dt>Limits</dt><dd>Evaluated on a single test recording. Not clinically validated.</dd></div>
+        </dl>
+
+        <div class="stack-row">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Speech recognition</span><span class="chip">LLM</span>
+        </div>
+        <div class="privacy-note">Company work. Details are limited.</div>
+      </article>
+
+      <article class="entry" id="virtual-screening">
+        <div class="entry-head">
+          <div class="entry-title">
+            <span class="idx">02</span>
+            <h3>Virtual Screening <em>Pipeline</em></h3>
+            <span class="sub">Compound ranking</span>
+          </div>
+          <div class="entry-meta">
+            <span class="tag">2026</span>
+            <span class="tag">PT Riset AI</span>
+            <span class="tag status">Prototype</span>
+            <span class="tag">Ranking not validated</span>
+          </div>
+        </div>
+
+        <p class="anam-def"><b>Virtual screening</b> ranks compounds against a protein target, to choose which ones are worth testing in the lab.</p>
+
+        <dl class="brief">
+          <div><dt>Aim</dt><dd>To shortlist compounds worth testing in the lab.</dd></div>
+          <div><dt>My role</dt><dd>Built the pipeline and web app.</dd></div>
+          <div><dt>Approach</dt><dd>Molecular docking followed by AI scoring.</dd></div>
+          <div><dt>Outcome</dt><dd>A working prototype that goes from input files to a ranked list.</dd></div>
+          <div><dt>Limits</dt><dd>Ranking quality is not yet validated.</dd></div>
+        </dl>
+
+        <div class="stack-row">
+          <span class="chip">Python</span><span class="chip">Flask</span>
+        </div>
+        <div class="privacy-note">Company work. Details are limited.</div>
+      </article>
+
+      <article class="entry" id="optic-disc-cup">
+        <div class="entry-head">
+          <div class="entry-title">
+            <span class="idx">03</span>
+            <h3>Optic Disc &amp; <em>Cup Segmentation</em></h3>
+            <span class="sub">Drishti-GS dataset</span>
+          </div>
+          <div class="entry-meta">
+            <span class="tag">2024</span>
+            <span class="tag">Team of 2</span>
+            <span class="tag status">Shipped</span>
+            <span class="tag">EB3206 coursework</span>
+          </div>
+        </div>
+
+        <p class="anam-def"><b>Cup-to-disc ratio</b> — the size of the optic cup relative to the optic disc — is the primary sign doctors screen for in glaucoma. Both have to be segmented first.</p>
+
+        <div class="entry-body stacked">
+          <div>
+            <dl>
+              <div class="field"><dt>Aim</dt><dd>Can classical computer vision — no deep learning — segment the optic disc and cup accurately enough to compute a reliable cup-to-disc ratio?</dd></div>
+              <div class="field exploration">
+                <div class="anam">
+                  <div class="anam-head"><span>EXPLORATION — WHERE THE DISC IS, AND WHICH CHANNEL SEES IT</span><span class="tag status">EDA findings</span></div>
+                  <ul class="leads">
+                    <li><span class="f">The optic disc centre sits in a consistent region across every image (mean box about 383 × 337 px).</span><span class="ar">→</span><span class="d">Find it with a 330 px sliding window, sized from those boxes, instead of searching the whole image.</span></li>
+                  </ul>
+                  <img class="anam-photo wide" src="../img/ocod_cv.png" alt="Per-channel breakdown of a fundus image: original, red, green, blue and greyscale. The red channel shows the sharpest contrast between the optic disc and the surrounding tissue.">
+                  <p class="gloss" style="margin:0 0 12px">Per-channel contrast around the optic disc: original, red, green, blue, greyscale.</p>
+                  <ul class="leads">
+                    <li><span class="f">The red channel gives the clearest contrast between disc and surrounding tissue.</span><span class="ar">→</span><span class="d">Segment the disc by Otsu thresholding on red. For the cup, green and blue were tried too and gave poor results, so red is used there as well.</span></li>
+                    <li><span class="f">Equalizing the localized region spreads its intensities, which should make the cup easier to separate. The cup-to-disc size ratio suggests a few intensity clusters.</span><span class="ar">→</span><span class="d">Test four k-means variants (k = 3 or 4, raw or equalized red). Raw red with k = 4 scored best, so the final pipeline skips equalization.</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="field">
+                <dt>Approach</dt>
+                <dd>Five steps, each choice following from the exploration above:</dd>
+                <ol class="steps">
+                  <li><b>Localize the disc.</b> A 330 px sliding window over the greyscale image, taking the brightest region.</li>
+                  <li><b>Segment the disc.</b> Otsu threshold on the red channel of that region.</li>
+                  <li><b>Clean the disc mask.</b> Morphological opening, then closing (disk radius 30), then fit an ellipse to the contour.</li>
+                  <li><b>Segment the cup.</b> Inside the localized disc, k-means clustering (k = 4) on the red channel again (green and blue gave poor cup results); the brightest cluster is the cup.</li>
+                  <li><b>Clean the cup mask.</b> Closing, then opening (disk radius 30), then the same ellipse fit.</li>
+                </ol>
+                <dd>The disk radii were set empirically, and k = 4 was picked by F1 across the four variants.</dd>
+              </div>
+              <div class="field">
+                <dt>Outcome</dt>
+                <dd>Disc segmentation is consistently strong; cup segmentation is harder, and fitting an ellipse to the result recovers about 8 points of F1.</dd>
+                <div class="bars wide" role="img" aria-label="Test-set F1: optic disc 0.955 raw, 0.943 after ellipse fit; optic cup 0.735 raw, 0.808 after ellipse fit">
+                  <div class="bars-head"><span style="margin-right:auto">Test-set F1</span><span class="key"><i class="k0"></i>Segmentation</span><span class="key"><i class="k1"></i>+ Ellipse fit</span></div>
+                  <div class="bar-row"><span class="bl">Optic disc</span><div class="bt"><div class="b0" style="width:95.5%"></div><div class="b1" style="width:94.3%"></div></div><span class="bv">0.955 → 0.943</span></div>
+                  <div class="bar-row"><span class="bl">Optic cup</span><div class="bt"><div class="b0" style="width:73.5%"></div><div class="b1" style="width:80.8%"></div></div><span class="bv">0.735 → 0.808</span></div>
+                </div>
+                <div class="nums">
+                  <div><b>100%</b>disc localization coverage</div>
+                  <div><b>+8 pts</b>cup F1 from ellipse fit</div>
+                  <div><b>0.947</b>mean disc F1 (val)</div>
+                </div>
+                <div class="qual">
+                  <div class="errs-label">Ellipse fit, and the disc evaluation map</div>
+                  <figure class="figure qual-fig">
+                    <img src="../img/ocod_eht.png" alt="Optic cup mask before and after fitting an ellipse: the raw mask is a rough blob, the ellipse fit is smooth and anatomically plausible.">
+                    <p class="fig-desc"><b>Regularizing the cup</b> — the raw mask is a rough blob; fitting an ellipse gives a smooth boundary matching real anatomy, which is most of the 8-point gain.</p>
+                  </figure>
+                  <figure class="figure qual-fig">
+                    <img src="../img/ocod_tp.png" alt="Evaluation map for one optic disc result: mostly green (true positive) with a thin red rim (false negative) at the boundary.">
+                    <p class="fig-desc"><b>Where disc errors live</b> — almost entirely true positive (green), with the small miss concentrated in a thin rim (red) at the boundary.</p>
+                  </figure>
+                </div>
+                <div class="errs">
+                  <div class="errs-label">Limits</div>
+                  <p class="gloss" style="margin:0">Disc localization scans the full image, which is computationally wasteful. Disc radius and the cup's k=4 were tuned on this dataset and may not generalize to others. A deep-learning cup segmenter would likely score higher.</p>
+                </div>
+              </div>
+            </dl>
+            <div class="stack-row">
+              <span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">OpenCV</span><span class="chip">scikit-image</span><span class="chip">SciPy</span><span class="chip">Matplotlib</span><span class="chip">Classical CV, no deep learning</span>
+            </div>
+            <div class="privacy-note">Public repo · Drishti-GS dataset (101 fundus images)</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" id="doc-extractor">
+        <div class="entry-head">
+          <div class="entry-title">
+            <span class="idx">04</span>
+            <h3>Doc-<em>Extractor</em></h3>
+            <span class="sub">describe the data, get a table</span>
+          </div>
+          <div class="entry-meta">
+            <span class="tag">2026</span>
+            <span class="tag">Solo</span>
+            <span class="tag status">Prototype</span>
+            <span class="tag warn">Runs locally</span>
+          </div>
+        </div>
+
+        <p class="anam-def"><b>Doc-Extractor</b> fills a table from documents. You describe the data you want, and it pulls the values out instead of you copying them by hand.</p>
+
+        <figure class="figure hero-fig">
+          <img src="../img/de_card.png" alt="Dataset card titled Suspek Dengue Per Provinsi, with the prompt, five sample rows of provinces and suspected case counts, a LIVE badge and 38 rows.">
+          <figcaption>The demo dataset: suspected dengue cases per province, live, 38 rows</figcaption>
+        </figure>
+
+        <div class="entry-body stacked">
+          <div>
+            <dl>
+              <div class="field"><dt>Aim</dt><dd>To build a tool where you describe the data you need and a table fills itself from documents, instead of copying values out by hand.</dd></div>
+              <div class="field exploration">
+                <div class="anam">
+                  <div class="anam-head"><span>EXPLORATION — WHAT BROKE ON A REAL 85-PAGE HEALTH REPORT</span><span class="tag status">Findings</span></div>
+                  <ul class="leads">
+                    <li><span class="f">Reading the PDF in stream order interleaves side-by-side blocks: a heading arrives after the bullets it labels, and narrative runs into chart titles and axis values.</span><span class="ar">→</span><span class="d">Recover the page layout geometrically (recursive XY-cut) before any model reads it.</span></li>
+                    <li><span class="f">Judging a whole page biases toward its dominant topic, so one relevant sentence among unrelated tables gets lost.</span><span class="ar">→</span><span class="d">Classify chunks, not pages. Over-select first, then prune with the candidates side by side.</span></li>
+                    <li><span class="f">Given every retrieved page in one call, the model extracted a plausible subset of rows and stopped. Two different models did the same.</span><span class="ar">→</span><span class="d">Extract in small batches, and escalate only the low-confidence batches to a stronger model.</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="field">
+                <dt>Approach</dt>
+                <dd>Two versions fill the same live table (FIG. 1). Version 1 reads a PDF or URL you provide: it parses the page layout, retrieves the relevant pages, and extracts rows in batches. Version 2 searches the web, restricted to trusted health sources (Kemenkes, WHO), and every row keeps the quoted evidence it came from.</dd>
+                <dd>The findings above set Version 1's design. Version 2 trades your own document for source control: only allowlisted sites are read, so each value can be traced back.</dd>
+                <figure class="figure solo wide-solo diagram-fig">
+                  <img src="../img/de_diagram.svg" alt="Two lanes feeding one live table. Version 1: PDF or URL, layout-aware text, page retrieval, batched extraction. Version 2: your prompt, restricted search, fetch pages, extraction with sources.">
+                  <figcaption>FIG. 1 — two ways to fill one table</figcaption>
+                </figure>
+                <figure class="figure solo wide-solo">
+                  <img src="../img/de_wizard.jpg" alt="Source picker screen: upload a PDF or paste a URL, describe what to extract, then generate a schema.">
+                  <figcaption>Source picker: upload a PDF or paste a URL, then describe the data</figcaption>
+                </figure>
+              </div>
+              <div class="field">
+                <dt>Outcome</dt>
+                <dd>In the Version 1 eval, the pipeline found every target row and most of the labels were correct. That run used a prompt hint that was later removed and has not been re-run, so read it as indicative. The live demo table holds 38 provinces of case counts. Version 2 has not been measured yet.</dd>
+                <figure class="figure solo wide-solo">
+                  <img src="../img/de_live_table.jpg" alt="Live table of suspected dengue cases per province, with Jawa Barat, Jawa Timur and Jawa Tengah at the top.">
+                  <figcaption>The live table: suspected dengue cases per province, from a weekly national surveillance report</figcaption>
+                </figure>
+                <div class="nums">
+                  <div><b>38</b>rows in the live demo table</div>
+                  <div><b>2</b>versions sharing one table UI</div>
+                </div>
+                <div class="errs">
+                  <div class="errs-label">Limits</div>
+                  <p class="gloss" style="margin:0">The accuracy check is one run on one report, with a hint that no longer exists. Version 2 has no numbers. The app runs locally only.</p>
+                </div>
+              </div>
+            </dl>
+            <div class="stack-row">
+              <span class="chip">Python</span><span class="chip">pdfplumber</span><span class="chip">TypeScript</span><span class="chip">pdf.js</span><span class="chip">Next.js</span><span class="chip">Fastify</span><span class="chip">Mastra</span><span class="chip">Convex</span><span class="chip">Docker</span><span class="chip">OpenRouter</span>
+            </div>
+            <div class="privacy-note">UI and stack built on the open-source bigset project (AGPL).</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>Dwi Rezky Fahlan</span>
+      <span>Projects · 2026</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+  (function(){
+    try{
+      var btn = document.getElementById('menuBtn');
+      var drop = document.getElementById('railDrop');
+      btn.addEventListener('click', function(){
+        var open = drop.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      drop.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){ drop.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
+      });
+    }catch(e){}
+    try{
+      var links = document.querySelectorAll('.rail-nav a');
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id); });
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      links.forEach(function(l){ var s = document.querySelector(l.getAttribute('href')); if(s) io.observe(s); });
+    }catch(e){}
+  })();
+</script>
+</body>
+</html>
